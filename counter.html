@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        background-image: url("OIP.jpeg");
+        background-attachment: fixed;
+        background-size: cover;
+
+    }
+    .people{
+        color: green;
+        font-weight: bold;
+        font-family: 'Times New Roman', Times, serif;
+        font-style: normal;
+    }
+    .btn1{
+        background-color: hotpink;
+        height: 40px;
+        width: 100px;
+        border-radius: 50%;
+        color: white;
+    }
+    .btn2{
+        background-color: rgb(70, 5, 65);
+        height: 40px;
+        width: 100px;
+        border-radius: 50%;
+        color: white;
+    }
+    #entry{
+        color: rgb(247, 34, 34);
+        font-size: 25px;
+        font-style: oblique;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        text-align: left;
+    }
+    .count{
+        color: white;
+        font-size: larger;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 30px;
+
+    }
+</style>
+<body>
+
+    <h1 class="people">STATION COUNTER</h1>
+    <h2 id="count" class="count">0</h2>
+    <button id="inc" onclick="increment()" class="btn1">increment</button>
+    <button id="save" onclick="save()" class="btn2">Save</button>
+    <p id="entry">People entered: </p>
+    <script>
+        let countEl=document.getElementById("count");
+        let count=0;
+        function increment(){
+            count++;
+            countEl.textContent=count;
+        }
+        function save(){
+            let savEl=document.getElementById("entry");
+            let countstr=count+' -';
+            savEl.textContent+=countstr;
+            count=0;
+            countEl.textContent=0;
+        }
+    </script>
+</body>
+</html>
